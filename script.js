@@ -51,17 +51,19 @@ sliders.forEach(slider => {
 
     // 1. Capture initial touch position
     slider.addEventListener('touchstart', (event) => {
+        event.preventDefault()
         touchStartX = event.changedTouches[0].screenX;
         touchStartY = event.changedTouches[0].screenY;
-    }, { passive: true });
+    }, { passive: false });
 
     // 2. Capture final touch position and process direction
     slider.addEventListener('touchend', (event) => {
+        event.preventDefault()
         touchEndX = event.changedTouches[0].screenX;
         touchEndY = event.changedTouches[0].screenY;
     
         handleSwipe();
-    }, { passive: true });
+    }, { passive: false });
 
     // 3. Mathematical comparison logic
     function handleSwipe() {
@@ -72,10 +74,10 @@ sliders.forEach(slider => {
         if (Math.abs(diffX) > Math.abs(diffY)) {
             if (Math.abs(diffX) > threshold) {
                 if (diffX > 0) {
-                    console.log('right');
+                    console.log('left');
                     changeSlide("left");
                 } else {
-                    console.log('left');
+                    console.log('right');
                     changeSlide("right");
                 }
             }
@@ -123,7 +125,7 @@ function changeSlide(direction) {
     let sliderBtns = document.querySelectorAll('.slider-nav a');
     let activeBtn = document.querySelector('.slider-nav a.active');
     let btnsArray = Array.from(sliderBtns);
-    console.log(btnsArray);
+    // console.log(btnsArray);
     let slideLength = btnsArray.length;
     let activeIndex = btnsArray.indexOf(activeBtn);
 
