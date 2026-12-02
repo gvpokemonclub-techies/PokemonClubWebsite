@@ -372,9 +372,11 @@ h3 {
   overflow-y: scroll;
 }
 .slide-content article {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  justify-items: center;
   text-align: center;
 }
 section {
